@@ -1,11 +1,16 @@
 .markdownContent {
+  --markdown-link-color: #087334;
   width: 100%;
   max-width: 50rem; /* Match notionContainer */
   padding-left: 0px;
   padding-right: 0px;
   font-size: 16px;
   line-height: 1.6;
-  color: var(--fg-color);
+  color: var(--fg-textColor);
+}
+
+:global(.dark-theme) .markdownContent {
+  --markdown-link-color: var(--primaryColor);
 }
 
 .markdownContent p {
@@ -15,16 +20,9 @@
 }
 
 .markdownContent a {
-  color: var(--primaryColor);
-  text-decoration: none;
-  opacity: 0.85;
-  transition: border-color 100ms ease-in, opacity 100ms ease-in;
-}
-
-.markdownContent a:hover {
-  border-bottom: 0.05em solid;
-  border-color: var(--primaryColor);
-  opacity: 1;
+  color: var(--markdown-link-color);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 .markdownContent ul,
