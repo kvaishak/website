@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import styles from "../../styles/collection.module.css";
+import travelsStyles from "./index.module.css";
 import util from "../../styles/util.module.css";
 import { formatPostDate } from "../../lib/post-date";
 import PageContainer from "../../HOC/PageContainer";
@@ -65,12 +66,12 @@ const Travels = ({ travels, allYears }) => {
 
         <div className={styles.collection}>
           {allYears.length > 0 && (
-            <div className={styles.filters} role="group" aria-label="Filter travels by year">
+            <div className={travelsStyles.yearFilterContainer} role="group" aria-label="Filter travels by year">
               {allYears.map((year) => (
                 <button
                   key={year}
                   type="button"
-                  className={styles.control}
+                  className={`${travelsStyles.yearButton} ${selectedYear === year ? travelsStyles.yearButtonActive : ""}`}
                   aria-pressed={selectedYear === year}
                   onClick={() => toggleYear(year)}
                 >
@@ -83,27 +84,35 @@ const Travels = ({ travels, allYears }) => {
           {travels.length === 0 ? (
             <p className={styles.empty}>There are no travel entries to browse right now.</p>
           ) : filteredTravels.length === 0 ? (
-            <p className={styles.empty} role="status">No travels found for {selectedYear}.</p>
+            <p className={travelsStyles.noResults} role="status">No travels found for {selectedYear}.</p>
           ) : (
-            <ul className={styles.list}>
-              {filteredTravels.map((travel) => (
-                <li key={travel.id}>
-                  <Link href={`/travels/${travel.id}`} className={styles.row}>
-                    <span className={styles.rowTitle}>{travel.title}</span>
-                    <span className={styles.rowMeta}>
-                      {travel.startDate && <span>{formatPostDate(travel.startDate, travel.endDate)}</span>}
-                      {travel.countries.length > 0 && (
-                        <span className={styles.tags}>
-                          {travel.countries.map((country) => (
-                            <span className={styles.pill} key={country}>{country}</span>
+            filteredTravels.map((travel) => (
+              <div key={travel.id} className={travelsStyles.travelsItem}>
+                <Link href={`/travels/${travel.id}`}>
+                  <div>
+                    <div className={travelsStyles.travelsItem__title}>
+                      {travel.title}
+                    </div>
+                    <div className={travelsStyles.travelsItem__meta}>
+                      {travel.startDate && (
+                        <span className={travelsStyles.travelsItem__duration}>
+                          {formatPostDate(travel.startDate, travel.endDate)}
+                        </span>
+                      )}
+                      {travel.countries && travel.countries.length > 0 && (
+                        <span className={travelsStyles.travelsItem__countries}>
+                          {travel.countries.map((country, idx) => (
+                            <span key={idx} className={travelsStyles.countryTag}>
+                              {country}
+                            </span>
                           ))}
                         </span>
                       )}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+                    </div>
+                  </div>
+                </Link>
+              </div>
+            ))
           )}
         </div>
       </main>
