@@ -1,13 +1,13 @@
 import ReactMarkdown from "react-markdown";
 import Link from "next/link";
-import styles from "./CraftContent.module.css";
+import styles from "./MarkdownContent.module.css";
 
-export default function CraftContent({ content, darkMode }) {
+export default function MarkdownContent({ content }) {
   return (
-    <div className={`${styles.craftContent} ${darkMode ? "dark-mode" : ""}`}>
+    <div className={styles.markdownContent}>
       <ReactMarkdown
         components={{
-          a: ({ node, href, children, ...props }) => {
+          a: ({ href, children }) => {
             const isExternal = href?.startsWith("http");
             if (isExternal) {
               return (
@@ -15,13 +15,15 @@ export default function CraftContent({ content, darkMode }) {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  {...props}
                 >
                   {children}
                 </a>
               );
             }
-            return <Link href={href || "#"}>{children}</Link>;
+            if (href?.startsWith("/")) {
+              return <Link href={href}>{children}</Link>;
+            }
+            return <a href={href}>{children}</a>;
           },
         }}
       >

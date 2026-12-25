@@ -1,17 +1,12 @@
-import { useTheme } from "next-themes";
 import util from "../../styles/util.module.css";
 import PageContainer from "../../HOC/PageContainer";
-import ContentRenderer from "../../components/ContentRenderer";
-import { getPageContent } from "../../lib/cms/index.js";
+import MarkdownContent from "../../components/MarkdownContent";
+import { readPageContent } from "../../lib/page-content";
 
-const Work = ({ content, rawData, error }) => {
-  const { theme, systemTheme } = useTheme();
-  const isDarkMode =
-    theme === "system" ? systemTheme === "dark" : theme === "dark";
-
+const Work = ({ content }) => {
   const title = "Work";
   const description =
-    "Summary of my professional background and the various roles I have held throughout my career";
+    "Selected work in browser rendering, performance, and collaborative web applications.";
 
   return (
     <PageContainer title={title} description={description} clientOnly={true}>
@@ -20,44 +15,14 @@ const Work = ({ content, rawData, error }) => {
           <h1>{title}</h1>
         </div>
 
-        {error ? (
-          <div className={util.content}>
-            <p>Unable to load content. Please try again later.</p>
-          </div>
-        ) : (
-          <ContentRenderer
-            rawData={rawData}
-            markdown={content}
-            darkMode={isDarkMode}
-          />
-        )}
+        <MarkdownContent content={content} />
       </main>
     </PageContainer>
   );
 };
 
 export async function getStaticProps() {
-  try {
-    const { markdown, rawData } = await getPageContent("work");
-    return {
-      props: {
-        content: markdown ?? "",
-        rawData,
-        error: null,
-      },
-      revalidate: 60,
-    };
-  } catch (err) {
-    console.error("Error fetching work page content:", err);
-    return {
-      props: {
-        content: "",
-        rawData: { provider: "craft" },
-        error: err.message ?? "Unknown error",
-      },
-      revalidate: 60,
-    };
-  }
+  return { props: { content: await readPageContent("work") } };
 }
 
 export default Work;

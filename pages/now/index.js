@@ -1,17 +1,12 @@
 import util from "../../styles/util.module.css";
 import PageContainer from "../../HOC/PageContainer";
-import ContentRenderer from "../../components/ContentRenderer";
-import { getPageContent } from "../../lib/cms/index.js";
-import { useTheme } from "next-themes";
+import MarkdownContent from "../../components/MarkdownContent";
+import { readPageContent } from "../../lib/page-content";
 import Reading from "../../components/Reading/reading";
 
 import { fetchCurrentlyReading } from "../../lib/reading";
 
-const Now = ({ content, rawData, error, wakatimeData, currentlyReading }) => {
-  const { theme, systemTheme } = useTheme();
-  const isDarkMode =
-    theme === "system" ? systemTheme === "dark" : theme === "dark";
-
+const Now = ({ content, currentlyReading }) => {
   const title = "Now";
   const description = "What I am doing now, an asynchronous update page.";
 
@@ -22,17 +17,7 @@ const Now = ({ content, rawData, error, wakatimeData, currentlyReading }) => {
           <h1>{title}</h1>
         </div>
 
-        {error ? (
-          <div className={util.content}>
-            <p>Unable to load content. Please try again later.</p>
-          </div>
-        ) : (
-          <ContentRenderer
-            rawData={rawData}
-            markdown={content}
-            darkMode={isDarkMode}
-          />
-        )}
+        <MarkdownContent content={content} />
 
         <Reading data={currentlyReading} />
       </main>
@@ -41,18 +26,7 @@ const Now = ({ content, rawData, error, wakatimeData, currentlyReading }) => {
 };
 
 export async function getStaticProps() {
-  let content = "";
-  let rawData = { provider: "craft" };
-  let error = null;
-
-  try {
-    const pageData = await getPageContent("now");
-    content = pageData.markdown ?? "";
-    rawData = pageData.rawData;
-  } catch (err) {
-    console.error("Error fetching now page content:", err);
-    error = err.message ?? "Unknown error";
-  }
+  const content = await readPageContent("now");
 
   let wakatimeData = { data: [] };
   try {
@@ -77,8 +51,6 @@ export async function getStaticProps() {
   return {
     props: {
       content,
-      rawData,
-      error,
       wakatimeData,
       currentlyReading,
     },

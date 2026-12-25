@@ -1,34 +1,22 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Vaishak’s personal website
 
-## Getting Started
+This site uses the Next.js Pages Router and deploys through Vercel.
 
-First, run the development server:
+## Run locally
 
-```bash
+Use Node.js 24 and run:
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000). Run `npm run lint` and `npm run build` before opening a pull request.
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+## Edit the site
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+Edit `content/home.md`, `content/work.md`, `content/now.md`, or `content/colophon.md` to update the matching page. Commit the changes and open a pull request to review the Vercel preview. Changes publish through the existing deployment workflow when merged.
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+Keep career claims in Home and Work aligned with the résumé repository. The downloadable résumé is served from `public/resume.pdf`.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Notes and Travels still read from Notion. The Now page reads its copy from Markdown and refreshes its external reading and activity data separately.
