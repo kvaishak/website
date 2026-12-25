@@ -9,7 +9,7 @@ import Image from "next/image";
 import { useRouter } from "next/router";
 import { useTheme } from "next-themes";
 
-const mobileWidthCutOff = 700;
+const mobileWidthCutOff = 840;
 
 export default function Menu() {
   const [click, setClick] = useState(false);
@@ -28,14 +28,8 @@ export default function Menu() {
       label: "now",
       path: "/now",
     },
-    // {
-    //   label: "notes",
-    //   path: "/notes",
-    // },
-    // {
-    //   label: "travels",
-    //   path: "/travels",
-    // },
+    { label: "notes", path: "/notes" },
+    { label: "travels", path: "/travels" },
   ];
 
   useEffect(() => {

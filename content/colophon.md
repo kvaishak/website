@@ -2,7 +2,7 @@
 
 My old website was a statically generated site built with [Gatsby](https://www.gatsbyjs.com/). I wanted more room to change the design and add features, so I rebuilt it with Next.js. Its incremental static regeneration let me pull in content from Notion. I considered a side-scrolling layout like Notion’s and settled on a navigation bar across the top.
 
-I later used Craft to serve the main pages. Today, Home, Work, Now, and Colophon are Markdown files in the website repository. The Notes and Travels pages still use Notion, with [react-notion-x](https://github.com/NotionX/react-notion-x) for rendering.
+I later used Craft to serve the main pages. Today, Home, Work, Now, and Colophon are Markdown files in the website repository. Notes and Travels started in Notion. Their published posts, photos, and travel map locations now live in the website repository as well.
 
 If you spot a bug, please let me know so I can fix it.
 

@@ -145,7 +145,7 @@ const TravelMap = ({ travels, allYears, selectedYear, onYearToggle }) => {
 
       travel.coordinates.forEach(coord => {
         // Skip failed geocoding or invalid coordinates
-        if (coord.failed || !coord.lat || !coord.lng) return;
+        if (!Number.isFinite(coord.lat) || !Number.isFinite(coord.lng)) return;
 
         // Round to 4 decimal places for grouping (~11m precision)
         const key = `${coord.lat.toFixed(4)},${coord.lng.toFixed(4)}`;
@@ -242,6 +242,7 @@ const TravelMap = ({ travels, allYears, selectedYear, onYearToggle }) => {
               className={`${styles.yearButton} ${
                 selectedYear === year ? styles.yearButtonActive : ''
               }`}
+              aria-pressed={selectedYear === year}
               onClick={() => onYearToggle(year)}
             >
               {year}
@@ -251,6 +252,7 @@ const TravelMap = ({ travels, allYears, selectedYear, onYearToggle }) => {
       )}
 
       <MapContainer
+        key={selectedYear ?? "all"}
         center={mapConfig.center}
         zoom={mapConfig.zoom}
         className={styles.map}
@@ -269,12 +271,12 @@ const TravelMap = ({ travels, allYears, selectedYear, onYearToggle }) => {
           spiderfyOnMaxZoom={true}
           showCoverageOnHover={false}
         >
-          {markerData.map((marker, idx) => {
+          {markerData.map((marker) => {
             const customIcon = createCustomIcon(marker.travels.length, isDarkMode);
 
             return (
               <Marker
-                key={idx}
+                key={`${marker.lat},${marker.lng}`}
                 position={[marker.lat, marker.lng]}
                 icon={customIcon}
               >

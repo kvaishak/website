@@ -1,4 +1,6 @@
 import ReactMarkdown from "react-markdown";
+import remarkDirective from "remark-directive";
+import { renderPostLayout } from "../lib/post-layout";
 import Link from "next/link";
 import styles from "./MarkdownContent.module.css";
 
@@ -6,6 +8,7 @@ export default function MarkdownContent({ content }) {
   return (
     <div className={styles.markdownContent}>
       <ReactMarkdown
+        remarkPlugins={[remarkDirective, renderPostLayout]}
         components={{
           a: ({ href, children }) => {
             const isExternal = /^(?:https?:)?\/\//i.test(href ?? "");
