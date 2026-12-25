@@ -1,7 +1,7 @@
 import Link from "next/link";
 import styles from "../Footer/footer.module.css";
 
-export default function Footer() {
+export default function Footer({ localOnly }) {
   const leftColumn = [
     {
       label: "Home",
@@ -23,8 +23,8 @@ export default function Footer() {
 
   const centerColumn = [
     {
-      label: "Twitter",
-      href: "https://twitter.com/kvaishark",
+      label: "X",
+      href: "https://x.com/kvaishark",
     },
     {
       label: "Substack",
@@ -34,15 +34,15 @@ export default function Footer() {
 
   const rightColumn = [
     {
-      label: "Linkedin",
+      label: "LinkedIn",
       href: "https://www.linkedin.com/in/kvaishak/",
     },
     {
-      label: "Github",
+      label: "GitHub",
       href: "https://github.com/kvaishak",
     },
     {
-      label: "Resume",
+      label: "Résumé (PDF)",
       href: "/resume.pdf",
     },
     // {
@@ -56,46 +56,47 @@ export default function Footer() {
   ];
 
   return (
-    <div className={styles.footerContainer}>
+    <footer className={styles.footerContainer}>
       <div className={styles.footerContent}>
         <div>
           {leftColumn.map((entry) => (
             <Link href={entry.href} key={entry.href}>
-              <p>{entry.label}</p>
+              {entry.label}
             </Link>
           ))}
         </div>
 
-        <div>
-          {centerColumn.map((entry) => (
-            <a
-              key={entry.href}
-              className={styles.socialButton}
-              href={entry.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>{entry.label}</span>
-              <span className={styles.externalIcon}>↗</span>
-            </a>
-          ))}
-        </div>
+        {!localOnly && (
+          <div>
+            {centerColumn.map((entry) => (
+              <a
+                key={entry.href}
+                href={entry.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>{entry.label}</span>
+                <span aria-hidden="true" className={styles.externalIcon}>↗</span>
+              </a>
+            ))}
+          </div>
+
+        )}
 
         <div>
-          {rightColumn.map((entry) => (
+          {rightColumn.filter((entry) => !localOnly || entry.href.startsWith("/")).map((entry) => (
             <a
               key={entry.href}
-              className={styles.socialButton}
               href={entry.href}
               target="_blank"
               rel="noopener noreferrer"
             >
               <span>{entry.label}</span>
-              <span className={styles.externalIcon}>↗</span>
+              <span aria-hidden="true" className={styles.externalIcon}>↗</span>
             </a>
           ))}
         </div>
       </div>
-    </div>
+    </footer>
   );
 }

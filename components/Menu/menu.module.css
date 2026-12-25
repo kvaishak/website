@@ -79,8 +79,7 @@
 } */
 
 .itemsContainer .selected {
-  /* text-decoration: overline; */
-  color: var(--primaryColor);
+  color: var(--editorial-accent);
 }
 
 .menuButton {
@@ -125,7 +124,9 @@
 }
 
 .MenuIconContainer {
-  /* display: none; */
+  background: none;
+  border: 0;
+  padding: 0.3rem;
   cursor: pointer;
 }
 
@@ -133,7 +134,7 @@
   display: none;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 840px) {
   .container {
     padding: 2rem 2rem 1rem 2rem;
     border-bottom: 1px solid hsla(0, 0%, 59%, 0.16);

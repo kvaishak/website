@@ -1,15 +1,16 @@
 import React, { useMemo, useEffect, useState } from 'react';
-import { useTheme } from 'next-themes';
 import dynamic from 'next/dynamic';
 import styles from './TravelMap.module.css';
+import collection from '../../styles/collection.module.css';
+import worldCountries from './world-countries.json';
 
 // Dynamically import react-leaflet components with no SSR
 const MapContainer = dynamic(
   () => import('react-leaflet').then((mod) => mod.MapContainer),
   { ssr: false }
 );
-const TileLayer = dynamic(
-  () => import('react-leaflet').then((mod) => mod.TileLayer),
+const GeoJSON = dynamic(
+  () => import('react-leaflet').then((mod) => mod.GeoJSON),
   { ssr: false }
 );
 const Marker = dynamic(
@@ -91,7 +92,7 @@ function formatDuration(startDate, endDate) {
 /**
  * Create custom marker icon with count badge
  */
-function createCustomIcon(count, isDarkMode) {
+function createCustomIcon(count) {
   if (typeof window === 'undefined') return null;
 
   const L = require('leaflet');
@@ -119,8 +120,6 @@ function createCustomIcon(count, isDarkMode) {
 }
 
 const TravelMap = ({ travels, allYears, selectedYear, onYearToggle }) => {
-  const { theme, systemTheme } = useTheme();
-  const isDarkMode = theme === 'system' ? systemTheme === 'dark' : theme === 'dark';
   const [isClient, setIsClient] = useState(false);
 
   // Initialize Leaflet on client side only
@@ -145,7 +144,7 @@ const TravelMap = ({ travels, allYears, selectedYear, onYearToggle }) => {
 
       travel.coordinates.forEach(coord => {
         // Skip failed geocoding or invalid coordinates
-        if (coord.failed || !coord.lat || !coord.lng) return;
+        if (!Number.isFinite(coord.lat) || !Number.isFinite(coord.lng)) return;
 
         // Round to 4 decimal places for grouping (~11m precision)
         const key = `${coord.lat.toFixed(4)},${coord.lng.toFixed(4)}`;
@@ -194,22 +193,13 @@ const TravelMap = ({ travels, allYears, selectedYear, onYearToggle }) => {
     const maxDiff = Math.max(latDiff, lngDiff);
 
     let zoom = 2;
-    if (maxDiff < 1) zoom = 8;
+    if (maxDiff < 1) zoom = 6;
     else if (maxDiff < 5) zoom = 6;
     else if (maxDiff < 20) zoom = 4;
     else if (maxDiff < 50) zoom = 3;
 
     return { center: [centerLat, centerLng], zoom };
   }, [markerData]);
-
-  // Choose tile layer based on theme
-  const tileUrl = isDarkMode
-    ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-    : 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
-
-  const tileAttribution = isDarkMode
-    ? '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-    : '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
   // Show loading state on server side
   if (!isClient) {
@@ -226,7 +216,7 @@ const TravelMap = ({ travels, allYears, selectedYear, onYearToggle }) => {
   if (markerData.length === 0) {
     return (
       <div className={styles.noDataMessage}>
-        <p>No travel locations available yet. Add location data to your travels in Notion!</p>
+        <p>There are no locations to show on the map right now.</p>
       </div>
     );
   }
@@ -239,9 +229,8 @@ const TravelMap = ({ travels, allYears, selectedYear, onYearToggle }) => {
           {allYears.map((year) => (
             <button
               key={year}
-              className={`${styles.yearButton} ${
-                selectedYear === year ? styles.yearButtonActive : ''
-              }`}
+              className={collection.control}
+              aria-pressed={selectedYear === year}
               onClick={() => onYearToggle(year)}
             >
               {year}
@@ -251,6 +240,7 @@ const TravelMap = ({ travels, allYears, selectedYear, onYearToggle }) => {
       )}
 
       <MapContainer
+        key={selectedYear ?? "all"}
         center={mapConfig.center}
         zoom={mapConfig.zoom}
         className={styles.map}
@@ -258,10 +248,16 @@ const TravelMap = ({ travels, allYears, selectedYear, onYearToggle }) => {
         touchZoom={true}
         doubleClickZoom={true}
         zoomControl={true}
-        maxZoom={13}
+        maxZoom={7}
+        maxBounds={[[-85, -180], [85, 180]]}
+        attributionControl={false}
         minZoom={2}
       >
-        <TileLayer attribution={tileAttribution} url={tileUrl} />
+        <GeoJSON
+          data={worldCountries}
+          className={styles.countryOutline}
+          interactive={false}
+        />
 
         <MarkerClusterGroup
           chunkedLoading
@@ -269,12 +265,12 @@ const TravelMap = ({ travels, allYears, selectedYear, onYearToggle }) => {
           spiderfyOnMaxZoom={true}
           showCoverageOnHover={false}
         >
-          {markerData.map((marker, idx) => {
-            const customIcon = createCustomIcon(marker.travels.length, isDarkMode);
+          {markerData.map((marker) => {
+            const customIcon = createCustomIcon(marker.travels.length);
 
             return (
               <Marker
-                key={idx}
+                key={`${marker.lat},${marker.lng}`}
                 position={[marker.lat, marker.lng]}
                 icon={customIcon}
               >
@@ -319,6 +315,7 @@ const TravelMap = ({ travels, allYears, selectedYear, onYearToggle }) => {
           })}
         </MarkerClusterGroup>
       </MapContainer>
+      <span className={styles.mapCredit}>Natural Earth</span>
     </div>
   );
 };

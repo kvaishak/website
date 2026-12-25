@@ -5,9 +5,15 @@ import { Analytics } from "@vercel/analytics/react";
 import { ThemeProvider } from "next-themes";
 import Menu from "../components/Menu/menu";
 import { Toaster } from "react-hot-toast";
-import Head from "next/head";
+import { isTravelRoute } from "../lib/travel-route";
 
-function MyApp({ Component, pageProps }) {
+function filterAnalytics(event) {
+  return isTravelRoute(new URL(event.url).pathname) ? null : event;
+}
+
+function MyApp({ Component, pageProps, router }) {
+  const localOnly = isTravelRoute(router.pathname);
+
   return (
     <ThemeProvider attribute="class" value={{ dark: "dark-theme" }}>
       <Toaster
@@ -20,9 +26,9 @@ function MyApp({ Component, pageProps }) {
           },
         }}
       />
-      <Menu />
+      <Menu localOnly={localOnly} />
       <Component {...pageProps} />
-      <Analytics />
+      {!localOnly && <Analytics beforeSend={filterAnalytics} />}
     </ThemeProvider>
   );
 }

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "34ed6de2-097f-8047-8a21-c2ee1302a1d2",
+    "title": "Prague Trip",
+    "startDate": "2026-02-20",
+    "endDate": "2026-02-22",
+    "year": 2026,
+    "countries": [
+      "Czech Republic"
+    ],
+    "location": "Prague",
+    "coordinates": [
+      {
+        "place": "Prague",
+        "lat": 50.0755,
+        "lng": 14.4378
+      }
+    ]
+  },
+  {
+    "id": "2ded6de2-097f-80a0-afd0-c0067a56eac7",
+    "title": "Kochi Trip",
+    "startDate": "2025-12-22",
+    "endDate": "2025-12-24",
+    "year": 2025,
+    "countries": [
+      "India"
+    ],
+    "location": "Kochi",
+    "coordinates": [
+      {
+        "place": "Kochi",
+        "lat": 9.9312,
+        "lng": 76.2673
+      }
+    ]
+  }
+]

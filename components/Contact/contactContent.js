@@ -1,12 +1,12 @@
 import styles from "./contactContent.module.css";
-import React, { useEffect } from "react";
+import React from "react";
 import Image from "next/image";
 import util from "../../styles/util.module.css";
 import toast from "react-hot-toast";
 
-export default function ContactContent() {
+export default function ContactContent({ localOnly }) {
   //copy feature start
-  function updateClipboard(e) {
+  function updateClipboard() {
     navigator.clipboard.writeText("vaishak.kaippanchery@gmail.com").then(
       function () {
         toast("Copied to clipboard");
@@ -27,26 +27,28 @@ export default function ContactContent() {
         </div>
 
         <div className={styles.buttonPair}>
-          <a
-            className={util.button + " " + styles.rightBorder}
-            href="mailto:vaishak.kaippanchery@gmail.com"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 20 20"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
+          {!localOnly && (
+            <a
+              className={util.button + " " + styles.rightBorder}
+              href="mailto:vaishak.kaippanchery@gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <path
-                d="M17.2389 3.84898L17.7982 3.28166C18.0619 3.002 18.0699 2.61846 17.8062 2.35478L17.6224 2.16301C17.3827 1.9233 16.9912 1.95526 16.7355 2.21095L16.1682 2.77028L17.2389 3.84898ZM8.20174 12.0311L9.70393 11.3919L16.6875 4.40032L15.6088 3.3376L8.63322 10.3212L7.94605 11.7675C7.88213 11.9113 8.04992 12.0951 8.20174 12.0311ZM5.4131 16.9852H14.2585C15.6488 16.9852 16.4558 16.1781 16.4558 14.604V6.55772L15.1454 7.86815V14.5161C15.1454 15.2832 14.7299 15.6748 14.2185 15.6748H5.45305C4.71793 15.6748 4.31042 15.2832 4.31042 14.5161V5.9984C4.31042 5.23132 4.71793 4.83979 5.45305 4.83979H12.181L13.4994 3.52937H5.4131C3.81502 3.52937 3 4.32841 3 5.9105V14.604C3 16.1861 3.81502 16.9852 5.4131 16.9852Z"
-                fill="#909090"
-              />
-            </svg>
-            <span className={util.iconButtonText}>Compose</span>
-          </a>
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 20 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M17.2389 3.84898L17.7982 3.28166C18.0619 3.002 18.0699 2.61846 17.8062 2.35478L17.6224 2.16301C17.3827 1.9233 16.9912 1.95526 16.7355 2.21095L16.1682 2.77028L17.2389 3.84898ZM8.20174 12.0311L9.70393 11.3919L16.6875 4.40032L15.6088 3.3376L8.63322 10.3212L7.94605 11.7675C7.88213 11.9113 8.04992 12.0951 8.20174 12.0311ZM5.4131 16.9852H14.2585C15.6488 16.9852 16.4558 16.1781 16.4558 14.604V6.55772L15.1454 7.86815V14.5161C15.1454 15.2832 14.7299 15.6748 14.2185 15.6748H5.45305C4.71793 15.6748 4.31042 15.2832 4.31042 14.5161V5.9984C4.31042 5.23132 4.71793 4.83979 5.45305 4.83979H12.181L13.4994 3.52937H5.4131C3.81502 3.52937 3 4.32841 3 5.9105V14.604C3 16.1861 3.81502 16.9852 5.4131 16.9852Z"
+                  fill="#909090"
+                />
+              </svg>
+              <span className={util.iconButtonText}>Compose</span>
+            </a>
+          )}
           <button onClick={updateClipboard} className={util.button}>
             <svg
               width="18"
@@ -66,97 +68,83 @@ export default function ContactContent() {
           </button>
         </div>
       </div>
-      <div className={styles.row}>
-        <div className={styles.stack}>
-          <p className={styles.mainText}>Book a time</p>
-          <p className={styles.subText}>
-            {"For advice, it's easier to chat live"}
-          </p>
-        </div>
-        <a
-          href="https://cal.com/kvaishak/15min"
-          target="_blank"
-          rel="noopener noreferrer"
-          className={
-            util.button + " " + util.singleButton + " " + util.iconButtonText
-          }
-        >
-          Book
-        </a>
-      </div>
-      <div className={styles.row}>
-        <div className={styles.stack}>
-          <p className={styles.mainText}>Stay in touch</p>
-          <p className={styles.subText}>{"I'm most active on twitter"}</p>
-        </div>
-        <div className={styles.flexRow}>
-          <a
-            className={styles.textButton}
-            href="https://twitter.com/kvaishark"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.icon}
-              priority
-              src={"/icons/twitter.svg"}
-              height={18}
-              width={18}
-              alt="twitter"
-            />
-            <span className={util.iconButtonText}>Twitter</span>
-          </a>
-          <a
-            className={styles.textButton}
-            href="https://www.linkedin.com/in/kvaishak/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.icon}
-              priority
-              src={"/icons/linkedin.svg"}
-              height={18}
-              width={18}
-              alt="linkedin"
-            />
-            <span className={util.iconButtonText}>LinkedIn</span>
-          </a>
-          {/* <a
-            className={styles.textButton}
-            href="https://read.cv/vaishak"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.icon}
-              priority
-              src={"/icons/readcv.jpg"}
-              height={18}
-              width={18}
-              alt="readcv"
-            />
-            <span className={util.iconButtonText}>CV</span>
-          </a> */}
-
-          <a
-            className={styles.textButton}
-            href="https://peerlist.io/vaishak"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.icon}
-              priority
-              src={"/icons/peerlist.svg"}
-              height={18}
-              width={18}
-              alt="peerlist"
-            />
-            <span className={util.iconButtonText}>PeerList</span>
-          </a>
-        </div>
-      </div>
+      {!localOnly && (
+        <>
+          <div className={styles.row}>
+            <div className={styles.stack}>
+              <p className={styles.mainText}>Book a time</p>
+              <p className={styles.subText}>
+                {"For advice, it's easier to chat live"}
+              </p>
+            </div>
+            <a
+              href="https://cal.com/kvaishak/15min"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={
+                util.button + " " + util.singleButton + " " + util.iconButtonText
+              }
+            >
+              Book
+            </a>
+          </div>
+          <div className={styles.row}>
+            <div className={styles.stack}>
+              <p className={styles.mainText}>Stay in touch</p>
+            </div>
+            <div className={styles.flexRow}>
+              <a
+                className={styles.textButton}
+                href="https://x.com/kvaishark"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Image
+                  className={styles.icon}
+                  priority
+                  src={"/icons/twitter.svg"}
+                  height={18}
+                  width={18}
+                  alt=""
+                />
+                <span className={util.iconButtonText}>X</span>
+              </a>
+              <a
+                className={styles.textButton}
+                href="https://www.linkedin.com/in/kvaishak/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Image
+                  className={styles.icon}
+                  priority
+                  src={"/icons/linkedin.svg"}
+                  height={18}
+                  width={18}
+                  alt=""
+                />
+                <span className={util.iconButtonText}>LinkedIn</span>
+              </a>
+              <a
+                className={styles.textButton}
+                href="https://peerlist.io/vaishak"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Image
+                  className={styles.icon}
+                  priority
+                  src={"/icons/peerlist.svg"}
+                  height={18}
+                  width={18}
+                  alt=""
+                />
+                <span className={util.iconButtonText}>Peerlist</span>
+              </a>
+            </div>
+          </div>
+        </>
+      )}
     </>
   );
 }

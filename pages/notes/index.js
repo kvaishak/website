@@ -1,32 +1,15 @@
 import React from "react";
-import { NotionAPI } from "notion-client";
-import { NotionRenderer } from "react-notion-x";
-import { useTheme } from "next-themes";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { idToUuid, uuidToId, getBlockValue, getDateValue, getTextContent } from "notion-utils";
+import styles from "../../styles/collection.module.css";
 import notesStyles from "./index.module.css";
 import util from "../../styles/util.module.css";
+import { formatPostDate } from "../../lib/post-date";
 import PageContainer from "../../HOC/PageContainer";
 
-// Get block by id; recordMap.block entries can be double-wrapped (.value.value); use getBlockValue to unwrap
-function getBlockById(blockMap, id) {
-  const candidates = [id, id.includes("-") ? uuidToId(id) : idToUuid(id)];
-  for (const key of candidates) {
-    const entry = blockMap[key];
-    if (!entry) continue;
-    const b = getBlockValue(entry);
-    if (b && typeof b === "object") return b;
-  }
-  return null;
-}
+import { getPosts } from "../../lib/post-content";
 
 const Notes = ({ notes, allTags }) => {
-  const { theme, systemTheme } = useTheme();
-  const isDarkMode =
-    theme === "system" ? systemTheme === "dark" : theme === "dark";
-
   const router = useRouter();
   const [selectedTags, setSelectedTags] = React.useState([]);
 
@@ -34,12 +17,8 @@ const Notes = ({ notes, allTags }) => {
   React.useEffect(() => {
     if (router.isReady) {
       const tagsFromUrl = router.query.tags;
-      if (tagsFromUrl) {
-        const tagsArray = Array.isArray(tagsFromUrl)
-          ? tagsFromUrl
-          : tagsFromUrl.split(',').filter(Boolean);
-        setSelectedTags(tagsArray);
-      }
+      const tags = Array.isArray(tagsFromUrl) ? tagsFromUrl.join(",") : tagsFromUrl ?? "";
+      setSelectedTags(tags.split(",").filter(Boolean));
     }
   }, [router.isReady, router.query.tags]);
 
@@ -78,40 +57,25 @@ const Notes = ({ notes, allTags }) => {
     });
   };
 
-  if (!notes || notes.length === 0) {
-    return (
-      <PageContainer title={title} description={description} clientOnly={true}>
-        <main className={util.main}>
-          <div className={util.title}>
-            <h1>{title}</h1>
-          </div>
-          <p>No notes found.</p>
-        </main>
-      </PageContainer>
-    );
-  }
-
   return (
-    <PageContainer title={title} description={description} clientOnly={true}>
+    <PageContainer title={title} description={description} canonicalPath="/notes">
       <main className={util.main}>
-        <div className={util.title}>
-          <h1>{title}</h1>
-        </div>
+        <header className={styles.header}>
+          <div className={`${util.title} ${styles.heading}`}>
+            <h1>{title}</h1>
+            <p>{description}</p>
+          </div>
+        </header>
 
-        <div className={notesStyles.container}>
-          <div className={notesStyles.gap}>&nbsp;</div>
-          <p>{description}</p>
-          <div className={notesStyles.gap}>&nbsp;</div>
-
-          {/* Tag Filter Section */}
-          {allTags && allTags.length > 0 && (
-            <div className={notesStyles.tagFilterContainer}>
+        <div className={styles.collection}>
+          {allTags.length > 0 && (
+            <div className={notesStyles.tagFilterContainer} role="group" aria-label="Filter notes by tag">
               {allTags.map((tag) => (
                 <button
                   key={tag}
-                  className={`${notesStyles.tagButton} ${
-                    selectedTags.includes(tag) ? notesStyles.tagButtonActive : ''
-                  }`}
+                  type="button"
+                  className={`${notesStyles.tagButton} ${selectedTags.includes(tag) ? notesStyles.tagButtonActive : ""}`}
+                  aria-pressed={selectedTags.includes(tag)}
                   onClick={() => toggleTag(tag)}
                 >
                   {tag}
@@ -120,8 +84,13 @@ const Notes = ({ notes, allTags }) => {
             </div>
           )}
 
-          {filteredNotes.length === 0 ? (
-            <p className={notesStyles.noResults}>No notes found for the selected tags.</p>
+          {notes.length === 0 ? (
+            <p className={styles.empty}>
+              No notes are available here. You can also find my writing on{" "}
+              <a href="https://kvaishak.substack.com/">Substack</a>.
+            </p>
+          ) : filteredNotes.length === 0 ? (
+            <p className={notesStyles.noResults} role="status">No notes found for the selected tags.</p>
           ) : (
             filteredNotes.map((note) => (
               <div key={note.id} className={notesStyles.notesItem}>
@@ -132,13 +101,9 @@ const Notes = ({ notes, allTags }) => {
                     </div>
                     <div className={notesStyles.notesItem__meta}>
                       {note.date && (
-                        <span className={notesStyles.notesItem__date}>
-                          {new Date(note.date).toLocaleDateString('en-US', {
-                            year: 'numeric',
-                            month: 'long',
-                            day: 'numeric'
-                          })}
-                        </span>
+                        <time className={notesStyles.notesItem__date} dateTime={note.date}>
+                          {formatPostDate(note.date)}
+                        </time>
                       )}
                       {note.tags && note.tags.length > 0 && (
                         <span className={notesStyles.notesItem__tags}>
@@ -157,107 +122,10 @@ const Notes = ({ notes, allTags }) => {
   );
 };
 
-export async function getStaticProps() {
-  try {
-    const pageId = process.env.NOTION_NOTES_ID;
-    const notion = new NotionAPI({
-      activeUser: process.env.NOTION_ACTIVE_USER,
-    });
-    const recordMap = await notion.getPage(pageId);
-
-    const block = recordMap.block;
-
-    // Get all page IDs from collection_query
-    const collectionQuery = recordMap.collection_query ?? {};
-    const views = Object.values(collectionQuery)[0];
-    const pageIds = [];
-    if (views && typeof views === "object" && !Array.isArray(views)) {
-      Object.values(views).forEach((view) => {
-        view?.collection_group_results?.blockIds?.forEach((id) => {
-          if (!pageIds.includes(id)) {
-            pageIds.push(id);
-          }
-        });
-      });
-    }
-
-    // Resolve collection schema (entries are double-wrapped like blocks; use getBlockValue)
-    let schema = {};
-    for (const rec of Object.values(recordMap.collection || {})) {
-      const c = getBlockValue(rec);
-      if (c?.schema && Object.keys(c.schema).length > 0) {
-        schema = c.schema;
-        break;
-      }
-    }
-
-    // Extract note data from block properties using schema
-    const notes = [];
-    for (const id of pageIds) {
-      const pageBlock = getBlockById(block, id);
-      if (!pageBlock) continue;
-
-      const properties = pageBlock.properties || {};
-      if (Object.keys(properties).length === 0) continue;
-      let title = "";
-      let status = "";
-      let date = null;
-      let tags = [];
-
-      for (const [key, val] of Object.entries(properties)) {
-        const s = schema[key];
-        if (!s) continue;
-        const name = (s.name || "").toLowerCase();
-        const type = s.type;
-        if (type === "title" || name === "name" || name === "title") {
-          title = getTextContent(val) || title;
-        } else if (type === "select" && (name === "status" || name === "state")) {
-          status = getTextContent(val) || status;
-        } else if (type === "date") {
-          const d = getDateValue(val);
-          date = d?.start_date || null;
-        } else if (type === "multi_select" && name === "tags") {
-          const raw = (val && Array.isArray(val) ? val.flat() : []).filter((v) => typeof v === "string");
-          tags = raw.flatMap((t) => t.split(",").map((x) => x.trim())).filter(Boolean);
-        }
-      }
-
-      const isPublished = (status || "").toLowerCase().trim() === "published";
-      if (title && isPublished) {
-        notes.push({ id, title, date, tags, status });
-      }
-    }
-
-    // Sort by date (newest first)
-    notes.sort((a, b) => {
-      if (!a.date) return 1;
-      if (!b.date) return -1;
-      return new Date(b.date) - new Date(a.date);
-    });
-
-    const allTagsSet = new Set();
-    notes.forEach(note => {
-      (note.tags || []).forEach(tag => allTagsSet.add(tag));
-    });
-    const allTags = Array.from(allTagsSet).sort();
-
-    return {
-      props: {
-        notes,
-        allTags,
-      },
-      revalidate: 60,
-    };
-  } catch (error) {
-    console.error("❌ Error fetching Notion page:", error);
-    return {
-      props: {
-        notes: [],
-        allTags: [],
-      },
-      revalidate: 60,
-    };
-  }
+export function getStaticProps() {
+  const notes = getPosts("notes");
+  const allTags = [...new Set(notes.flatMap((note) => note.tags))].sort();
+  return { props: { notes, allTags } };
 }
 
 export default Notes;

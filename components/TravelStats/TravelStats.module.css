@@ -1,6 +1,6 @@
 .statsContainer {
   width: 100%;
-  max-width: 50rem;
+  max-width: var(--editorial-width);
   display: flex;
   gap: 24px;
   margin-bottom: 16px;
@@ -23,7 +23,7 @@
 
 .statLabel {
   font-size: 14px;
-  color: #9a988b;
+  color: var(--editorial-muted);
   font-weight: 400;
 }
 

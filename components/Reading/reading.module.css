@@ -1,89 +1,67 @@
 .container {
   width: 100%;
-  max-width: 50rem;
-  margin-bottom: 4rem;
+  max-width: var(--editorial-width);
+  margin-top: 2.75rem;
+}
+
+.container h2 {
+  margin-bottom: 1.25rem;
+  color: var(--editorial-heading);
+  font-size: 1.5rem;
+  font-weight: 720;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
 }
 
 .booksContainer {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.literalBookItem {
-  display: flex;
-  text-align: left;
-  position: relative;
-  transition: all 0.2s linear;
-}
-
-.literalBookItem:hover {
-  border-color: #e1dddd;
-  z-index: 1;
-}
-
-.literalBookItem a {
-  width: 100%;
-  display: flex;
-  padding: 10px 10px 10px 0;
-}
-
-.literalBookItem__inner {
-  flex: 1 0;
+.bookLink {
   display: flex;
   align-items: center;
+  gap: 1.25rem;
+  height: 100%;
+  padding: 0.5rem 0.5rem 0.5rem 0;
+  border-radius: var(--editorial-radius);
 }
 
-.literalBookItem__image {
+.bookLink:hover {
+  background: var(--editorial-surface);
+}
+
+.bookLink:focus-visible {
+  outline: 2px solid var(--editorial-accent);
+  outline-offset: 3px;
+}
+
+.bookCover {
   width: 40px;
+  height: 60px;
   flex: 0 0 40px;
-  align-self: flex-start;
-  height: 64px;
-  display: flex;
-  align-items: center;
-  margin-right: 23px;
+  object-fit: cover;
+  border-radius: 0.15rem;
 }
 
-.literalBookItem__imageCover__outer {
-  position: relative;
-  display: inline-block;
-  line-height: 100%;
+.bookTitle,
+.bookAuthors {
+  display: block;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 
-.literalBookItem__imageCover__outer img {
-  user-select: none;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 100%;
-  border-top-left-radius: 1px;
-  border-bottom-left-radius: 1px;
-  border-top-right-radius: 2px;
-  border-bottom-right-radius: 2px;
-  filter: drop-shadow(
-    0 calc((0 + 0) * 2px) calc((5 + 0) * 2px)
-      rgba(0, 0, 0, calc((1.5 + 0) * 0.03))
-  );
-  border: 1px solid #f5f5f5;
-  display: inline-block;
-  vertical-align: middle;
-  -webkit-transform: translateZ(0);
+.bookTitle {
+  color: var(--editorial-heading);
+  font-size: 0.9rem;
 }
 
-.literalBookItem__info {
-  flex: 1 0;
-}
-
-.literalBookItem__title {
-  font-weight: 400;
-  color: var(--fg-textColor);
-  font-size: 14px;
-  line-height: 150%;
-}
-
-.literalBookItem__authors {
-  font-size: 14px;
-  color: #9a988b;
-  line-height: 145%;
-  margin-top: 4px;
+.bookAuthors {
+  margin-top: 0.25rem;
+  color: var(--editorial-muted);
+  font-size: 0.875rem;
 }
