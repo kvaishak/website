@@ -2,7 +2,7 @@ import styles from "./contact.module.css";
 import * as Dialog from "@radix-ui/react-dialog";
 import ContactContent from "./contactContent";
 
-export default function Contact({ label }) {
+export default function Contact({ label, localOnly }) {
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild>
@@ -19,7 +19,7 @@ export default function Contact({ label }) {
               <button type="button" className={styles.close}>Close</button>
             </Dialog.Close>
           </div>
-          <ContactContent />
+          <ContactContent localOnly={localOnly} />
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

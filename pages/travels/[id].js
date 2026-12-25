@@ -31,7 +31,7 @@ export default function TravelPage({ post, content }) {
             </span>
           )}
         </div>
-        <MarkdownContent content={content} />
+        <MarkdownContent content={content} localOnly />
         <div className={styles.back}>
           <Link href="/travels">← All trips</Link>
         </div>

@@ -5,6 +5,7 @@ import ClientOnly from "./ClientOnly";
 import Head from "next/head";
 import Footer from "../components/Footer/footer";
 import util from "../styles/util.module.css";
+import { isTravelRoute } from "../lib/travel-route";
 
 const siteUrl = "https://www.vaishak.de";
 const siteName = "Vaishak Kaippanchery";
@@ -44,7 +45,7 @@ const PageContainer = ({ children, title, description, canonicalPath, clientOnly
   const content = (
     <div className={util.container}>
       {children}
-      <Footer />
+      <Footer localOnly={isTravelRoute(canonicalPath)} />
     </div>
   );
 

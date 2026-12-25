@@ -145,17 +145,6 @@
   margin: 0;
 }
 
-.markdownContent :global(.post-photo-link) {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 3;
-  background: var(--editorial-surface);
-  border: 1px solid var(--editorial-border);
-  border-radius: var(--editorial-radius);
-  text-align: center;
-  padding: 1rem;
-}
-
 @media (max-width: 700px) {
   .markdownContent :global(.post-columns) {
     grid-auto-flow: row;

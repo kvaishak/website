@@ -1,7 +1,7 @@
 import Link from "next/link";
 import styles from "../Footer/footer.module.css";
 
-export default function Footer() {
+export default function Footer({ localOnly }) {
   const leftColumn = [
     {
       label: "Home",
@@ -66,22 +66,25 @@ export default function Footer() {
           ))}
         </div>
 
-        <div>
-          {centerColumn.map((entry) => (
-            <a
-              key={entry.href}
-              href={entry.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>{entry.label}</span>
-              <span aria-hidden="true" className={styles.externalIcon}>↗</span>
-            </a>
-          ))}
-        </div>
+        {!localOnly && (
+          <div>
+            {centerColumn.map((entry) => (
+              <a
+                key={entry.href}
+                href={entry.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>{entry.label}</span>
+                <span aria-hidden="true" className={styles.externalIcon}>↗</span>
+              </a>
+            ))}
+          </div>
+
+        )}
 
         <div>
-          {rightColumn.map((entry) => (
+          {rightColumn.filter((entry) => !localOnly || entry.href.startsWith("/")).map((entry) => (
             <a
               key={entry.href}
               href={entry.href}

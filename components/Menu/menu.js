@@ -11,7 +11,7 @@ import { useTheme } from "next-themes";
 
 const mobileWidthCutOff = 840;
 
-export default function Menu() {
+export default function Menu({ localOnly }) {
   const [click, setClick] = useState(false);
   const { theme } = useTheme();
   const width = useCurrentWidth();
@@ -79,7 +79,7 @@ export default function Menu() {
           </Link>
 
           <div className={styles.MenuItemsContainer}>
-            <Contact label="Let's Chat" />
+            <Contact label="Let's Chat" localOnly={localOnly} />
 
             <button
               type="button"
@@ -122,7 +122,7 @@ export default function Menu() {
           ))}
         </nav>
         <div className={`${styles.itemsContainer} ${styles.right}`}>
-          <Contact label="Let's Chat" />
+          <Contact label="Let's Chat" localOnly={localOnly} />
           <ThemeChanger />
         </div>
 
