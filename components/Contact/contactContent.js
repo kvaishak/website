@@ -1,12 +1,12 @@
 import styles from "./contactContent.module.css";
-import React, { useEffect } from "react";
+import React from "react";
 import Image from "next/image";
 import util from "../../styles/util.module.css";
 import toast from "react-hot-toast";
 
 export default function ContactContent() {
   //copy feature start
-  function updateClipboard(e) {
+  function updateClipboard() {
     navigator.clipboard.writeText("vaishak.kaippanchery@gmail.com").then(
       function () {
         toast("Copied to clipboard");
@@ -87,12 +87,11 @@ export default function ContactContent() {
       <div className={styles.row}>
         <div className={styles.stack}>
           <p className={styles.mainText}>Stay in touch</p>
-          <p className={styles.subText}>{"I'm most active on twitter"}</p>
         </div>
         <div className={styles.flexRow}>
           <a
             className={styles.textButton}
-            href="https://twitter.com/kvaishark"
+            href="https://x.com/kvaishark"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -102,9 +101,9 @@ export default function ContactContent() {
               src={"/icons/twitter.svg"}
               height={18}
               width={18}
-              alt="twitter"
+              alt=""
             />
-            <span className={util.iconButtonText}>Twitter</span>
+            <span className={util.iconButtonText}>X</span>
           </a>
           <a
             className={styles.textButton}
@@ -118,27 +117,10 @@ export default function ContactContent() {
               src={"/icons/linkedin.svg"}
               height={18}
               width={18}
-              alt="linkedin"
+              alt=""
             />
             <span className={util.iconButtonText}>LinkedIn</span>
           </a>
-          {/* <a
-            className={styles.textButton}
-            href="https://read.cv/vaishak"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.icon}
-              priority
-              src={"/icons/readcv.jpg"}
-              height={18}
-              width={18}
-              alt="readcv"
-            />
-            <span className={util.iconButtonText}>CV</span>
-          </a> */}
-
           <a
             className={styles.textButton}
             href="https://peerlist.io/vaishak"
@@ -151,9 +133,9 @@ export default function ContactContent() {
               src={"/icons/peerlist.svg"}
               height={18}
               width={18}
-              alt="peerlist"
+              alt=""
             />
-            <span className={util.iconButtonText}>PeerList</span>
+            <span className={util.iconButtonText}>Peerlist</span>
           </a>
         </div>
       </div>

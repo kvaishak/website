@@ -8,7 +8,7 @@ export default function MarkdownContent({ content }) {
       <ReactMarkdown
         components={{
           a: ({ href, children }) => {
-            const isExternal = href?.startsWith("http");
+            const isExternal = /^(?:https?:)?\/\//i.test(href ?? "");
             if (isExternal) {
               return (
                 <a

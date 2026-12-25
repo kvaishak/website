@@ -1,4 +1,7 @@
 .item {
+  background: none;
+  color: inherit;
+  white-space: nowrap;
   /* display: flex; */
   /* flex-direction: row; */
   /* justify-content: space-between; */
@@ -192,4 +195,20 @@
   .title {
     margin-bottom: 0rem;
   }
+}
+
+.heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.close {
+  background: transparent;
+  color: inherit;
+  border: 1px solid var(--tabBorder);
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  cursor: pointer;
 }

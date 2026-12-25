@@ -109,7 +109,7 @@ const Travels = ({ travels, allYears }) => {
           <div className={util.title}>
             <h1>{title}</h1>
           </div>
-          <p>No travels found.</p>
+          <p>There are no travel entries to browse right now.</p>
         </main>
       </PageContainer>
     );

@@ -8,10 +8,10 @@ import { fetchCurrentlyReading } from "../../lib/reading";
 
 const Now = ({ content, currentlyReading }) => {
   const title = "Now";
-  const description = "What I am doing now, an asynchronous update page.";
+  const description = "An occasional update on what I’m working on and reading.";
 
   return (
-    <PageContainer title={title} description={description} clientOnly={true}>
+    <PageContainer title={title} description={description} canonicalPath="/now">
       <main className={util.main}>
         <div className={util.title}>
           <h1>{title}</h1>
@@ -19,41 +19,20 @@ const Now = ({ content, currentlyReading }) => {
 
         <MarkdownContent content={content} />
 
-        <Reading data={currentlyReading} />
+        {currentlyReading.length > 0 && <Reading data={currentlyReading} />}
       </main>
     </PageContainer>
   );
 };
 
 export async function getStaticProps() {
-  const content = await readPageContent("now");
-
-  let wakatimeData = { data: [] };
-  try {
-    if (process.env.WAKATIME_URL) {
-      const response = await fetch(process.env.WAKATIME_URL);
-      const parsed = await response.json();
-      if (parsed && Array.isArray(parsed.data)) {
-        wakatimeData = parsed;
-      }
-    }
-  } catch {
-    /* fallback on network error */
-  }
-
-  let currentlyReading = [];
-  try {
-    currentlyReading = await fetchCurrentlyReading();
-  } catch {
-    /* fallback on network error */
-  }
+  const [content, currentlyReading] = await Promise.all([
+    readPageContent("now"),
+    fetchCurrentlyReading(),
+  ]);
 
   return {
-    props: {
-      content,
-      wakatimeData,
-      currentlyReading,
-    },
+    props: { content, currentlyReading },
     revalidate: 60,
   };
 }

@@ -226,7 +226,7 @@ const TravelMap = ({ travels, allYears, selectedYear, onYearToggle }) => {
   if (markerData.length === 0) {
     return (
       <div className={styles.noDataMessage}>
-        <p>No travel locations available yet. Add location data to your travels in Notion!</p>
+        <p>There are no locations to show on the map right now.</p>
       </div>
     );
   }

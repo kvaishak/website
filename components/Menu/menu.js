@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import useCurrentWidth from "../../customHooks/Resizer";
 import Contact from "../Contact/contact";
 
@@ -14,7 +14,7 @@ const mobileWidthCutOff = 700;
 export default function Menu() {
   const [click, setClick] = useState(false);
   const { theme } = useTheme();
-  let width = useCurrentWidth();
+  const width = useCurrentWidth();
   const router = useRouter();
 
   const iconClassName = theme == "light" ? "" : "iconInvert";
@@ -38,31 +38,18 @@ export default function Menu() {
     // },
   ];
 
-  const closeMobileMenu = () => {
-    document.body.style.overflow = "visible";
-    setClick(false);
-  };
+  useEffect(() => {
+    if (width > mobileWidthCutOff) setClick(false);
+  }, [width]);
 
-  const handleClick = () => {
-    let overflowValue = click ? "visible" : "hidden";
-    document.body.style.overflow = overflowValue;
-    setClick(!click);
-  };
-
-  if (width > mobileWidthCutOff && click) {
-    closeMobileMenu();
-  }
-
-  const navBtnClick = (e) => {
-    if (
-      click &&
-      (e.target.id === "navigation-container" ||
-        e.target.id === "hamburger-icon" ||
-        e.target.id === "nav-button")
-    ) {
-      closeMobileMenu();
-    }
-  };
+  useEffect(() => {
+    if (!click) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [click]);
 
   const navigationContainerStyle = `${styles.container} ${
     click ? styles.click : ""
@@ -71,12 +58,19 @@ export default function Menu() {
   return (
     <div
       className={navigationContainerStyle}
-      onClick={navBtnClick}
-      id="navigation-container"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) setClick(false);
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && click && !event.defaultPrevented) {
+          setClick(false);
+          document.getElementById("mobile-menu-toggle")?.focus();
+        }
+      }}
     >
       <div className={styles.navContainer}>
         <div className={styles.homeContainer}>
-          <Link href="/">
+          <Link href="/" onClick={() => setClick(false)} aria-label="Home">
             <div className={styles.logoContainer}>
               shak<span>.</span>
               {/* <Image
@@ -91,12 +85,16 @@ export default function Menu() {
           </Link>
 
           <div className={styles.MenuItemsContainer}>
-            <Contact svg="chat" label="Let's Chat" shortcut="/" />
+            <Contact label="Let's Chat" />
 
-            <div
+            <button
+              type="button"
               className={styles.MenuIconContainer}
-              onClick={handleClick}
-              id="hamburger-icon"
+              onClick={() => setClick((open) => !open)}
+              id="mobile-menu-toggle"
+              aria-expanded={click}
+              aria-controls="primary-navigation"
+              aria-label={click ? "Close menu" : "Open menu"}
             >
               <Image
                 priority
@@ -104,18 +102,16 @@ export default function Menu() {
                 src={`/icons/Menu.svg`}
                 height={20}
                 width={20}
-                alt="Theme-changer"
-                // onClick={clickHander}
+                alt=""
               />
-            </div>
+            </button>
           </div>
         </div>
 
-        <div className={`${styles.itemsContainer} ${styles.center}`}>
+        <nav id="primary-navigation" aria-label="Primary" className={`${styles.itemsContainer} ${styles.center}`}>
           {navMenuItems.map((navMenu) => (
             <div
               key={navMenu.path}
-              onClick={navBtnClick}
               className={styles.navMenuItemsContainer}
             >
               <Link
@@ -123,15 +119,16 @@ export default function Menu() {
                 className={
                   navMenu.path === router.pathname ? styles.selected : ""
                 }
-                id="nav-button"
+                onClick={() => setClick(false)}
+                aria-current={navMenu.path === router.pathname ? "page" : undefined}
               >
                 {navMenu.label}
               </Link>
             </div>
           ))}
-        </div>
+        </nav>
         <div className={`${styles.itemsContainer} ${styles.right}`}>
-          <Contact svg="chat" label="Let's Chat" shortcut="/" />
+          <Contact label="Let's Chat" />
           <ThemeChanger />
         </div>
 

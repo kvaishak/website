@@ -1,4 +1,4 @@
-I’m a Senior Software Engineer at [Miro](https://miro.com/) in Berlin. On the Rendering Engine team, I work on the C++ and WebAssembly engine behind the canvas. I also took Miro’s native canvas video player from its first commit to general availability. You can read more about both on my [work page](/work).
+I’m based in Berlin. On [Miro’s](https://miro.com/) Rendering Engine team, I work on the C++ and WebAssembly engine behind the canvas. I also took Miro’s native canvas video player from its first commit to general availability. [See my work](/work).
 
 Outside work, I tinker with my Unraid home server and am getting better at photography and videography. I’m curious about how people use AI in their work and what makes those tools worth keeping.
 

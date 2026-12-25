@@ -85,7 +85,7 @@ const Notes = ({ notes, allTags }) => {
           <div className={util.title}>
             <h1>{title}</h1>
           </div>
-          <p>No notes found.</p>
+          <p>No notes are available here. You can also find my writing on <a href="https://kvaishak.substack.com/">Substack</a>.</p>
         </main>
       </PageContainer>
     );

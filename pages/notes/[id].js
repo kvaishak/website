@@ -7,6 +7,7 @@ import { idToUuid, uuidToId, getBlockValue, getBlockTitle, getPageProperty } fro
 import util from "../../styles/util.module.css";
 import noteStyles from "./[id].module.css";
 import PageContainer from "../../HOC/PageContainer";
+import { isNotionPageId, isPublishedNotionPage } from "../../lib/notion-publication";
 
 const NotePage = ({ recordMap, pageId, noteTitle, noteDate, noteTags }) => {
   const { theme, systemTheme } = useTheme();
@@ -15,9 +16,10 @@ const NotePage = ({ recordMap, pageId, noteTitle, noteDate, noteTags }) => {
 
   if (!recordMap) {
     return (
-      <PageContainer title="Note" description="" clientOnly={true}>
+      <PageContainer title="Note unavailable" noIndex>
         <main className={util.main}>
-          <p>Note not found.</p>
+          <h1>Note temporarily unavailable</h1>
+          <p><Link href="/notes">Back to Notes</Link></p>
         </main>
       </PageContainer>
     );
@@ -115,9 +117,7 @@ export async function getStaticPaths() {
       const pageBlock = getBlockById(block, id);
       if (!pageBlock) continue;
 
-      const statusRaw = getPageProperty("Status", pageBlock, recordMap) ?? getPageProperty("status", pageBlock, recordMap);
-      const status = (typeof statusRaw === "string" ? statusRaw : String(statusRaw ?? "")).toLowerCase().trim();
-      if (status === "published") {
+      if (isPublishedNotionPage(pageBlock, recordMap)) {
         paths.push({ params: { id } });
       }
     }
@@ -136,18 +136,22 @@ export async function getStaticPaths() {
 }
 
 export async function getStaticProps({ params }) {
+  const { id } = params;
+  const databaseId = process.env.NOTION_NOTES_ID;
+  if (!isNotionPageId(id) || !databaseId) {
+    return { notFound: true, revalidate: 60 };
+  }
+
   try {
-    const { id } = params;
     const notion = new NotionAPI({
       activeUser: process.env.NOTION_ACTIVE_USER,
     });
 
-    const databaseId = process.env.NOTION_NOTES_ID;
     const databaseRecordMap = await notion.getPage(databaseId);
     const block = databaseRecordMap.block;
     const pageBlock = getBlockValue(block[id]) ?? getBlockValue(block[idToUuid(id)]) ?? getBlockValue(block[uuidToId(id)]);
-    if (!pageBlock) {
-      return { notFound: true };
+    if (!isPublishedNotionPage(pageBlock, databaseRecordMap)) {
+      return { notFound: true, revalidate: 60 };
     }
 
     const recordMap = await notion.getPage(id);

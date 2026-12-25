@@ -23,8 +23,8 @@ export default function Footer() {
 
   const centerColumn = [
     {
-      label: "Twitter",
-      href: "https://twitter.com/kvaishark",
+      label: "X",
+      href: "https://x.com/kvaishark",
     },
     {
       label: "Substack",
@@ -34,15 +34,15 @@ export default function Footer() {
 
   const rightColumn = [
     {
-      label: "Linkedin",
+      label: "LinkedIn",
       href: "https://www.linkedin.com/in/kvaishak/",
     },
     {
-      label: "Github",
+      label: "GitHub",
       href: "https://github.com/kvaishak",
     },
     {
-      label: "Resume",
+      label: "Résumé (PDF)",
       href: "/resume.pdf",
     },
     // {

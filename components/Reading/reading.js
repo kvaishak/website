@@ -3,13 +3,6 @@ import React from "react";
 import style from "./reading.module.css";
 
 const Reading = ({ data }) => {
-  const variables = {
-    handle: "kvaishak",
-    readingStatus: "IS_READING",
-    layout: "list",
-    limit: 20,
-  };
-
   const formatter = new Intl.ListFormat("en", {
     style: "short",
     type: "conjunction",
@@ -30,19 +23,21 @@ const Reading = ({ data }) => {
           data.map((book) => (
             <div key={book.id} className={style.literalBookItem}>
               <a
-                href={`https://literal.club/${variables.handle}/book/${book.slug}?utm_source=${variables.handle}&utm_medium=widget`}
+                href={`https://literal.club/kvaishak/book/${book.slug}?utm_source=kvaishak&utm_medium=widget`}
                 target="_blank"
                 rel="noreferrer"
               >
                 <div className={style.literalBookItem__inner}>
                   <div className={style.literalBookItem__image}>
                     <div className={style.literalBookItem__imageCover__outer}>
-                      <Image
-                        width={40}
-                        height={64}
-                        src={book.cover}
-                        alt={book.title}
-                      />
+                      {book.cover && (
+                        <Image
+                          width={40}
+                          height={64}
+                          src={book.cover}
+                          alt=""
+                        />
+                      )}
                     </div>
                   </div>
                   <div className={style.literalBookItem__info}>
@@ -50,7 +45,7 @@ const Reading = ({ data }) => {
                       {book.title}
                     </div>
                     <div className={style.literalBookItem__authors}>
-                      {formatter.format(book.authors.map((a) => a.name))}
+                      {formatter.format((book.authors ?? []).map((author) => author.name))}
                     </div>
                   </div>
                 </div>

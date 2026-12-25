@@ -5,10 +5,10 @@ import { readPageContent } from "../../lib/page-content";
 
 const Colophon = ({ content }) => {
   const title = "Colophon";
-  const description = "How I Built this website";
+  const description = "How I built this website";
 
   return (
-    <PageContainer title={title} description={description} clientOnly={true}>
+    <PageContainer title={title} description={description} canonicalPath="/colophon">
       <main className={util.main}>
         <div className={util.title}>
           <h1>{title}</h1>

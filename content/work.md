@@ -17,7 +17,7 @@ November 2021–February 2023 · Berlin, Germany
 
 June 2017–April 2021 · Chennai, India
 
-- Worked on rendering, editing, and real-time collaboration across [Zoho Show](https://www.zoho.com/show/), [Nila](https://nila.cloud/), and [Vani](https://www.vanihq.com/).
+- Worked on rendering, editing, and real-time collaboration across [Zoho Show](https://www.zoho.com/show/), [Nila](https://nila.design/), and [Vani](https://www.vanihq.com/).
 - Improved SVG rendering and editing infrastructure for browser-based design and collaboration tools.
 
 [Download my résumé (PDF)](/resume.pdf)

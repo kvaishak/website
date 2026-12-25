@@ -9,7 +9,7 @@ const Work = ({ content }) => {
     "Selected work in browser rendering, performance, and collaborative web applications.";
 
   return (
-    <PageContainer title={title} description={description} clientOnly={true}>
+    <PageContainer title={title} description={description} canonicalPath="/work">
       <main className={util.main}>
         <div className={util.title}>
           <h1>{title}</h1>
