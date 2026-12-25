@@ -1,67 +1,51 @@
 .footerContainer {
   display: flex;
   justify-content: center;
-  padding: 1rem 4rem 4rem 4rem;
-  background-color: var(--bg);
-  transition: background-color 0.2s ease;
+  padding: 1rem 0 3rem;
+  color: var(--editorial-muted);
 }
 
 .footerContent {
-  border-top: 1px solid var(--footerBorder);
   width: 100%;
-  max-width: 70rem;
-  display: flex;
-  justify-content: space-around;
-  padding-top: 2rem;
-  flex-direction: row;
-}
-
-.footerContainer p {
-  display: block;
-  margin-top: 20px;
-  cursor: pointer;
-  transition: color 0.3s ease;
+  max-width: var(--editorial-width);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--editorial-border);
 }
 
 .footerContent a {
   display: block;
-  margin-top: 20px;
-  cursor: pointer;
-  transition: color 0.3s ease;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.375rem 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
 }
 
-.footerContent .externalIcon {
-  opacity: 0;
-  transition: opacity 0.3s ease;
+.footerContent a:hover {
+  color: var(--editorial-accent);
 }
 
-.footerContent a:hover .externalIcon {
-  opacity: 1;
+.footerContent a:focus-visible {
+  outline: 2px solid var(--editorial-accent);
+  outline-offset: 3px;
 }
 
 .externalIcon {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
-    Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
-  font-size: 15px;
-  margin-left: 3px;
-  font-weight: 300;
+  opacity: 0;
+  margin-left: 0.25rem;
+  font-family: system-ui, sans-serif;
 }
 
-.footerContainer p:hover {
-  color: var(--primaryColor);
+.footerContent a:hover .externalIcon,
+.footerContent a:focus-visible .externalIcon {
+  opacity: 1;
 }
 
-.footerContainer a:hover {
-  color: var(--primaryColor);
-}
-
-@media (max-width: 700px) {
-  .footerContainer {
-    padding: 1rem 2rem 2rem 2rem;
-  }
+@media (max-width: 390px) {
   .footerContent {
-    flex-direction: column;
-    gap: 1.5rem;
-    padding-top: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

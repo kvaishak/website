@@ -5,7 +5,7 @@ import ClientOnly from '../../HOC/ClientOnly';
 import TravelMap from '../../components/TravelMap/TravelMap';
 import TravelStats from '../../components/TravelStats/TravelStats';
 import util from '../../styles/util.module.css';
-import mapStyles from './map.module.css';
+import styles from '../../styles/collection.module.css';
 export { getStaticProps } from './index';
 
 const TravelsMapPage = ({ travels, allYears }) => {
@@ -25,17 +25,15 @@ const TravelsMapPage = ({ travels, allYears }) => {
   return (
     <PageContainer title={title} description={description} canonicalPath="/travels/map">
       <main className={util.main}>
-        <div className={mapStyles.header}>
-          <div className={mapStyles.headerContent}>
-            <div className={util.title}>
-              <h1>{title}</h1>
-            </div>
-            <p className={mapStyles.mapDescription}>{description}</p>
+        <header className={styles.header}>
+          <div className={`${util.title} ${styles.heading}`}>
+            <h1>{title}</h1>
+            <p>{description}</p>
           </div>
-          <Link href="/travels" className={mapStyles.backLink}>
+          <Link href="/travels" className={styles.control}>
             ← Back to Travels
           </Link>
-        </div>
+        </header>
 
         <TravelStats travels={filteredTravels} />
 

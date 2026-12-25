@@ -1,4 +1,8 @@
-> An occasional update about what I’m doing now.
+:::callout{icon="💡"}
+
+An occasional update about what I’m doing now.
+
+:::
 
 I’m splitting time between this website and my day job. At [Miro](https://miro.com/), I’m on the Rendering Engine team, building a high-performance C++ rendering engine.
 

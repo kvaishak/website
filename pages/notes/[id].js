@@ -4,7 +4,7 @@ import { formatPostDate } from "../../lib/post-date";
 import PageContainer from "../../HOC/PageContainer";
 import { getPostPaths, getPostProps } from "../../lib/post-content";
 import util from "../../styles/util.module.css";
-import styles from "./[id].module.css";
+import styles from "../../styles/collection.module.css";
 
 export default function NotePage({ post, content }) {
   return (
@@ -17,19 +17,19 @@ export default function NotePage({ post, content }) {
         <div className={util.title}>
           <h1>{post.title}</h1>
         </div>
-        <div className={styles.noteMeta}>
+        <div className={styles.postMeta}>
           {post.date && (
-            <time className={styles.noteDate} dateTime={post.date}>
+            <time dateTime={post.date}>
               {formatPostDate(post.date)}
             </time>
           )}
           {post.tags.length > 0 && (
-            <span className={styles.noteTags}>
+            <span className={styles.tags}>
               {post.tags.map((tag) => (
                 <Link
                   key={tag}
                   href={{ pathname: "/notes", query: { tags: tag } }}
-                  className={styles.tagLink}
+                  className={styles.pill}
                 >
                   {tag}
                 </Link>
@@ -38,7 +38,9 @@ export default function NotePage({ post, content }) {
           )}
         </div>
         <MarkdownContent content={content} />
-        <Link href="/notes">← All notes</Link>
+        <div className={styles.back}>
+          <Link href="/notes">← All notes</Link>
+        </div>
       </main>
     </PageContainer>
   );

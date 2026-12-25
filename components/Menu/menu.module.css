@@ -79,8 +79,7 @@
 } */
 
 .itemsContainer .selected {
-  /* text-decoration: overline; */
-  color: var(--primaryColor);
+  color: var(--editorial-accent);
 }
 
 .menuButton {

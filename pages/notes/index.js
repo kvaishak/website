@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import notesStyles from "./index.module.css";
+import styles from "../../styles/collection.module.css";
 import util from "../../styles/util.module.css";
 import { formatPostDate } from "../../lib/post-date";
 import PageContainer from "../../HOC/PageContainer";
@@ -56,40 +56,25 @@ const Notes = ({ notes, allTags }) => {
     });
   };
 
-  if (!notes || notes.length === 0) {
-    return (
-      <PageContainer title={title} description={description} canonicalPath="/notes">
-        <main className={util.main}>
-          <div className={util.title}>
-            <h1>{title}</h1>
-          </div>
-          <p>No notes are available here. You can also find my writing on <a href="https://kvaishak.substack.com/">Substack</a>.</p>
-        </main>
-      </PageContainer>
-    );
-  }
-
   return (
     <PageContainer title={title} description={description} canonicalPath="/notes">
       <main className={util.main}>
-        <div className={util.title}>
-          <h1>{title}</h1>
-        </div>
+        <header className={styles.header}>
+          <div className={`${util.title} ${styles.heading}`}>
+            <h1>{title}</h1>
+            <p>{description}</p>
+          </div>
+        </header>
 
-        <div className={notesStyles.container}>
-          <div className={notesStyles.gap}>&nbsp;</div>
-          <p>{description}</p>
-          <div className={notesStyles.gap}>&nbsp;</div>
-
-          {/* Tag Filter Section */}
-          {allTags && allTags.length > 0 && (
-            <div className={notesStyles.tagFilterContainer}>
+        <div className={styles.collection}>
+          {allTags.length > 0 && (
+            <div className={styles.filters} role="group" aria-label="Filter notes by tag">
               {allTags.map((tag) => (
                 <button
                   key={tag}
-                  className={`${notesStyles.tagButton} ${
-                    selectedTags.includes(tag) ? notesStyles.tagButtonActive : ''
-                  }`}
+                  type="button"
+                  className={styles.control}
+                  aria-pressed={selectedTags.includes(tag)}
                   onClick={() => toggleTag(tag)}
                 >
                   {tag}
@@ -98,32 +83,31 @@ const Notes = ({ notes, allTags }) => {
             </div>
           )}
 
-          {filteredNotes.length === 0 ? (
-            <p className={notesStyles.noResults}>No notes found for the selected tags.</p>
+          {notes.length === 0 ? (
+            <p className={styles.empty}>
+              No notes are available here. You can also find my writing on{" "}
+              <a href="https://kvaishak.substack.com/">Substack</a>.
+            </p>
+          ) : filteredNotes.length === 0 ? (
+            <p className={styles.empty} role="status">No notes found for the selected tags.</p>
           ) : (
-            filteredNotes.map((note) => (
-              <div key={note.id} className={notesStyles.notesItem}>
-                <Link href={`/notes/${note.id}`}>
-                  <div>
-                    <div className={notesStyles.notesItem__title}>
-                      {note.title}
-                    </div>
-                    <div className={notesStyles.notesItem__meta}>
-                      {note.date && (
-                        <span className={notesStyles.notesItem__date}>
-                          {formatPostDate(note.date)}
+            <ul className={styles.list}>
+              {filteredNotes.map((note) => (
+                <li key={note.id}>
+                  <Link href={`/notes/${note.id}`} className={styles.row}>
+                    <span className={styles.rowTitle}>{note.title}</span>
+                    <span className={styles.rowMeta}>
+                      {note.date && <time dateTime={note.date}>{formatPostDate(note.date)}</time>}
+                      {note.tags.length > 0 && (
+                        <span className={styles.tags}>
+                          {note.tags.map((tag) => <span className={styles.pill} key={tag}>{tag}</span>)}
                         </span>
                       )}
-                      {note.tags && note.tags.length > 0 && (
-                        <span className={notesStyles.notesItem__tags}>
-                          {note.tags.join(' · ')}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </Link>
-              </div>
-            ))
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           )}
         </div>
       </main>

@@ -56,12 +56,12 @@ export default function Footer() {
   ];
 
   return (
-    <div className={styles.footerContainer}>
+    <footer className={styles.footerContainer}>
       <div className={styles.footerContent}>
         <div>
           {leftColumn.map((entry) => (
             <Link href={entry.href} key={entry.href}>
-              <p>{entry.label}</p>
+              {entry.label}
             </Link>
           ))}
         </div>
@@ -70,13 +70,12 @@ export default function Footer() {
           {centerColumn.map((entry) => (
             <a
               key={entry.href}
-              className={styles.socialButton}
               href={entry.href}
               target="_blank"
               rel="noopener noreferrer"
             >
               <span>{entry.label}</span>
-              <span className={styles.externalIcon}>↗</span>
+              <span aria-hidden="true" className={styles.externalIcon}>↗</span>
             </a>
           ))}
         </div>
@@ -85,17 +84,16 @@ export default function Footer() {
           {rightColumn.map((entry) => (
             <a
               key={entry.href}
-              className={styles.socialButton}
               href={entry.href}
               target="_blank"
               rel="noopener noreferrer"
             >
               <span>{entry.label}</span>
-              <span className={styles.externalIcon}>↗</span>
+              <span aria-hidden="true" className={styles.externalIcon}>↗</span>
             </a>
           ))}
         </div>
       </div>
-    </div>
+    </footer>
   );
 }

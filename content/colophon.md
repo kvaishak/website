@@ -1,4 +1,8 @@
-> A *colophon* is a designer word for “how this site was made.”
+:::callout{icon="ℹ️"}
+
+A *colophon* is a designer word for “how this site was made.”
+
+:::
 
 My old website was a statically generated site built with [Gatsby](https://www.gatsbyjs.com/). I wanted more room to change the design and add features, so I rebuilt it with Next.js. Its incremental static regeneration let me pull in content from Notion. I considered a side-scrolling layout like Notion’s and settled on a navigation bar across the top.
 

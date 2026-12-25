@@ -2,6 +2,7 @@ import React, { useMemo, useEffect, useState } from 'react';
 import { useTheme } from 'next-themes';
 import dynamic from 'next/dynamic';
 import styles from './TravelMap.module.css';
+import collection from '../../styles/collection.module.css';
 
 // Dynamically import react-leaflet components with no SSR
 const MapContainer = dynamic(
@@ -239,9 +240,7 @@ const TravelMap = ({ travels, allYears, selectedYear, onYearToggle }) => {
           {allYears.map((year) => (
             <button
               key={year}
-              className={`${styles.yearButton} ${
-                selectedYear === year ? styles.yearButtonActive : ''
-              }`}
+              className={collection.control}
               aria-pressed={selectedYear === year}
               onClick={() => onYearToggle(year)}
             >
